@@ -1,7 +1,7 @@
 # Agent Handover & Context Protocol
 
 ## Session Start (Mandatory)
-1. Read `/adrs/*` before scanning the codebase.
+1. Read `docs/architecture/adrs/*` before scanning the codebase.
 2. Do NOT perform full-repo searches unless the target file is missing from `/adrs`.
 
 # Ponytail, lazy senior dev mode
