@@ -8,6 +8,8 @@ CLIENT_DIR := client
 setup:
 	cd $(API_DIR) && uv venv && uv sync
 	cd $(CLIENT_DIR) && npm install
+	uv tool install pre-commit
+	pre-commit install
 
 data:
 	@docker start redis-local 2>/dev/null || docker run -d --name redis-local --restart unless-stopped -p 6379:6379 redis:7-alpine
