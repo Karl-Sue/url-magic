@@ -20,7 +20,7 @@ Each ADR will:
 
 - Address one decision.
 - Include its context, decision, status, and consequences.
-- Be stored as Markdown in `docs/adrs/`.
+- Be stored as Markdown in `docs/architecture/adrs/`.
 - Use sequential, never-reused numbers.
 - Remain in the repository if superseded, with a link to its replacement.
 - Be written at the time of the change.

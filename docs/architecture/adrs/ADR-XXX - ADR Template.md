@@ -4,7 +4,7 @@ Date: DD-MMM-YYYY
 
 ## Status
 
-Proposed / Accepted / Deprecated / Superceded
+Proposed / Accepted / Deprecated / Superseded
 
 ## Context
 
