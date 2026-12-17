@@ -74,6 +74,11 @@ async def test_allows_safe_url():
 # Google Safe Browsing Integration Tests (5 Real Threat Cases)
 # ---------------------------------------------------------------------------
 
+# Live API calls: without a key the checker fails open, so threat cases can't pass.
+requires_safe_browsing_key = pytest.mark.skipif(
+    not settings.safe_browsing, reason="SAFE_BROWSING API key not set"
+)
+
 
 @pytest.mark.asyncio
 async def test_safe_browsing_allows_clean_url():
@@ -85,6 +90,7 @@ async def test_safe_browsing_allows_clean_url():
     assert is_safe is True
 
 
+@requires_safe_browsing_key
 @pytest.mark.asyncio
 async def test_safe_browsing_detects_malware_url():
     """Test 2: Real Google Safe Browsing test URL for MALWARE returns False."""
@@ -97,6 +103,7 @@ async def test_safe_browsing_detects_malware_url():
     assert is_safe is False
 
 
+@requires_safe_browsing_key
 @pytest.mark.asyncio
 async def test_safe_browsing_detects_phishing_url():
     """Test 3: Real Google Safe Browsing test URL for SOCIAL_ENGINEERING (phishing) returns False."""
@@ -109,6 +116,7 @@ async def test_safe_browsing_detects_phishing_url():
     assert is_safe is False
 
 
+@requires_safe_browsing_key
 @pytest.mark.asyncio
 async def test_safe_browsing_detects_unwanted_software_url():
     """Test 4: Real Google Safe Browsing test URL for UNWANTED_SOFTWARE returns False."""
