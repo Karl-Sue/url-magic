@@ -23,8 +23,9 @@ Decouple click recording from the redirect with an Azure Storage Queue (`click-e
 
 - Redirects do not depend on Cosmos availability for analytics.
 - Analytics are eventually consistent and may lose clicks if a send fails. This is accepted.
-- Messages that fail 5 times move to `click-events-poison`. This needs monitoring.
 - Producer and consumer both read the `AzureWebJobsStorage` setting, so they always use the same storage account.
 - The queue send is on the redirect's critical path (a few ms). FastAPI `BackgroundTasks` was dropped: the Functions ASGI wrapper waits for it before returning the response anyway (verified: a 3s sleep in `enqueue_click` delayed the 302 by 3s). Fire-and-forget (`asyncio.create_task`) was rejected because the worker may be frozen after the response, losing clicks.
 - A slow (not down) queue would slow redirects. Add a short timeout around the send if latency metrics show it.
+- Country comes only from `cf-ipcountry`, which Cloudflare (proxied DNS) sets on every request. APIM is still reachable directly at `*.azure-api.net`, so callers that bypass Cloudflare can spoof it. This is addressed by ADR-002 (Cloudflare Authenticated Origin Pulls).
+- Messages that fail 5 times move to `click-events-poison`. Detect them with an Application Insights log alert on `process_click_event` failures; no code needed.
 - If redirect volume grows, consider emitting clicks as structured logs shipped by a log pipeline, which takes them off the hot path entirely.

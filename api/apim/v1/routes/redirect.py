@@ -51,12 +51,8 @@ async def handle_redirect(
     )
 
     if status_code in (301, 302) and original_url:
-        country = (
-            request.headers.get("cf-ipcountry")
-            or request.headers.get("x-azure-fd-clientip-country")
-            or request.headers.get("x-country-code")
-            or "Unknown"
-        )
+        # Only trust Cloudflare's header (proxied DNS). Spoofable via direct APIM calls until origin is locked (ADR-002).
+        country = request.headers.get("cf-ipcountry") or "Unknown"
         referrer = request.headers.get("referer") or request.headers.get("referrer")
         device = _resolve_device(request.headers.get("user-agent"))
 
