@@ -3,7 +3,6 @@ from uuid import uuid4
 
 from fastapi import (
     APIRouter,
-    BackgroundTasks,
     Depends,
     HTTPException,
     Request,
@@ -44,10 +43,9 @@ def _resolve_device(user_agent: str | None) -> str:
 async def handle_redirect(
     short_code: str,
     request: Request,
-    background_tasks: BackgroundTasks,
     query_repo: URLQueryRepository = Depends(get_query_repository),
 ) -> RedirectResponse:
-    """Resolves a Base62 short code, issues an immediate 302 redirect, and enqueues click analytics."""
+    """Resolves a Base62 short code, enqueues click analytics, and issues a 302 redirect."""
     original_url, status_code = await get_redirect_url(
         short_code, query_repo=query_repo
     )
@@ -71,7 +69,7 @@ async def handle_redirect(
             device=device,
         )
 
-        background_tasks.add_task(queue_service.enqueue_click, event.model_dump())
+        await queue_service.enqueue_click(event.model_dump())
 
         return RedirectResponse(
             url=original_url,

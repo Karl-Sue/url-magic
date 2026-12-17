@@ -1,5 +1,6 @@
 from pathlib import Path
 
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -34,7 +35,10 @@ class Settings(BaseSettings):
     cosmos_analytics_container: str = ""
 
     # Azure Storage Queue settings
-    queue_connection_string: str = "UseDevelopmentStorage=true"
+    # Same setting the queue_trigger consumer uses, so producer and consumer can't diverge.
+    queue_connection_string: str = Field(
+        default="UseDevelopmentStorage=true", validation_alias="AzureWebJobsStorage"
+    )
     queue_name: str = "click-events"
 
     # Redis Cache settings

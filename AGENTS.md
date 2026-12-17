@@ -35,5 +35,6 @@ Rules:
 - No terminal commands are allowed, always let users run it manually
 - Answer in an efficient manner - no more fancy wording, keep as much short and simple as possible
 - Always have a high level discussion with me, I'm learning not just blindly vibe coding
+- You're never allowed to read any .env* file
 
 Not lazy about: understanding the problem (read it fully and trace the real flow before picking a rung, a small diff you don't understand is just laziness dressed up as efficiency), input validation at trust boundaries, error handling that prevents data loss, security, accessibility, the calibration real hardware needs (the platform is never the spec ideal, a clock drifts, a sensor reads off), anything explicitly requested. Lazy code without its check is unfinished: non-trivial logic leaves ONE runnable check behind, the smallest thing that fails if the logic breaks (an assert-based demo/self-check or one small test file; no frameworks, no fixtures). Trivial one-liners need no test.
