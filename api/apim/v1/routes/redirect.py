@@ -51,7 +51,7 @@ async def handle_redirect(
     )
 
     if status_code in (301, 302) and original_url:
-        # Only trust Cloudflare's header (proxied DNS). Spoofable via direct APIM calls until origin is locked (ADR-002).
+        # Only trust Cloudflare's header; APIM rejects requests that bypass Cloudflare (ADR-002).
         country = request.headers.get("cf-ipcountry") or "Unknown"
         referrer = request.headers.get("referer") or request.headers.get("referrer")
         device = _resolve_device(request.headers.get("user-agent"))
