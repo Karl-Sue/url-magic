@@ -32,10 +32,11 @@ resource "azurerm_service_plan" "asp" {
 
 # Application Insights for telemetry and centralized logging
 resource "azurerm_application_insights" "app_insights" {
-  name                = var.app_insights_name
-  location            = var.location
-  resource_group_name = var.resource_group_name
-  application_type    = "web"
+  name                 = var.app_insights_name
+  location             = var.location
+  resource_group_name  = var.resource_group_name
+  application_type     = "web"
+  daily_data_cap_in_gb = 0.1 # ~3 GB/month max, under the free 5 GB (ADR-003)
 
   lifecycle {
     ignore_changes = [workspace_id]

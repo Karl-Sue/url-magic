@@ -27,5 +27,5 @@ Decouple click recording from the redirect with an Azure Storage Queue (`click-e
 - The queue send is on the redirect's critical path (a few ms). FastAPI `BackgroundTasks` was dropped: the Functions ASGI wrapper waits for it before returning the response anyway (verified: a 3s sleep in `enqueue_click` delayed the 302 by 3s). Fire-and-forget (`asyncio.create_task`) was rejected because the worker may be frozen after the response, losing clicks.
 - A slow (not down) queue would slow redirects. Add a short timeout around the send if latency metrics show it.
 - Country comes only from `cf-ipcountry`, which Cloudflare (proxied DNS) sets on every request. Direct calls to APIM that bypass Cloudflare are rejected (ADR-002), so callers cannot spoof the header.
-- Messages that fail 5 times move to `click-events-poison`. Detect them with an Application Insights log alert on `process_click_event` failures; no code needed.
+- Messages that fail 5 times move to `click-events-poison`. Detection is free: App Insights Failure Anomalies plus a weekly manual check (ADR-003).
 - If redirect volume grows, consider emitting clicks as structured logs shipped by a log pipeline, which takes them off the hot path entirely.
