@@ -14,16 +14,17 @@ resource "azurerm_resource_group" "rg" {
 }
 
 module "cosmos_db" {
-  source              = "../../modules/cosmos_db"
-  resource_group_name = azurerm_resource_group.rg.name
-  location            = azurerm_resource_group.rg.location
-  account_name        = var.cosmos_account_name
-  database_name       = var.cosmos_database_name
-  container_name      = var.cosmos_container_name
-  partition_key_path  = var.partition_key_path
-  default_ttl         = 31536000 # 1 year native TTL
-  enable_free_tier    = var.enable_cosmos_free_tier
-  tags                = local.tags
+  source                = "../../modules/cosmos_db"
+  resource_group_name   = azurerm_resource_group.rg.name
+  location              = azurerm_resource_group.rg.location
+  account_name          = var.cosmos_account_name
+  database_name         = var.cosmos_database_name
+  container_name        = var.cosmos_container_name
+  partition_key_path    = var.partition_key_path
+  default_ttl           = 31536000 # 1 year native TTL
+  analytics_default_ttl = 7776000  # 90 days for click analytics
+  enable_free_tier      = var.enable_cosmos_free_tier
+  tags                  = local.tags
 }
 
 module "azure_function" {
@@ -37,12 +38,13 @@ module "azure_function" {
   sku_name             = "Y1" # Linux Consumption plan
   python_version       = var.python_version
 
-  cosmos_endpoint   = module.cosmos_db.endpoint
-  cosmos_key        = module.cosmos_db.primary_key
-  cosmos_database   = module.cosmos_db.database_name
-  cosmos_container  = module.cosmos_db.container_name
-  safe_browsing_key = var.safe_browsing_key
-  redis_url         = var.redis_url
+  cosmos_endpoint            = module.cosmos_db.endpoint
+  cosmos_key                 = module.cosmos_db.primary_key
+  cosmos_database            = module.cosmos_db.database_name
+  cosmos_container           = module.cosmos_db.container_name
+  cosmos_analytics_container = module.cosmos_db.analytics_container_name
+  safe_browsing_key          = var.safe_browsing_key
+  redis_url                  = var.redis_url
 
   tags = local.tags
 }

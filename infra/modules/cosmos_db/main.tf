@@ -56,3 +56,13 @@ resource "azurerm_cosmosdb_sql_container" "container" {
     }
   }
 }
+
+# Click analytics events written by the queue consumer (see ADR-001)
+resource "azurerm_cosmosdb_sql_container" "analytics" {
+  name                = var.analytics_container_name
+  resource_group_name = var.resource_group_name
+  account_name        = azurerm_cosmosdb_account.cosmos_account.name
+  database_name       = azurerm_cosmosdb_sql_database.db.name
+  partition_key_paths = ["/short_code"]
+  default_ttl         = var.analytics_default_ttl
+}

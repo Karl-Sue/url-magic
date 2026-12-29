@@ -30,6 +30,11 @@ output "container_name" {
   description = "The name of the SQL Container."
 }
 
+output "analytics_container_name" {
+  value       = azurerm_cosmosdb_sql_container.analytics.name
+  description = "The name of the click analytics SQL Container."
+}
+
 output "primary_sql_connection_string" {
   value       = azurerm_cosmosdb_account.cosmos_account.primary_sql_connection_string
   description = "The primary SQL connection string."

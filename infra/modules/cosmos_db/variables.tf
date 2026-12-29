@@ -37,6 +37,18 @@ variable "default_ttl" {
   default     = 31536000
 }
 
+variable "analytics_container_name" {
+  type        = string
+  description = "The name of the Cosmos DB SQL container for click analytics events."
+  default     = "ClickAnalytics"
+}
+
+variable "analytics_default_ttl" {
+  type        = number
+  description = "Default Time-To-Live in seconds for click analytics events. Default is 7776000 (90 days)."
+  default     = 7776000
+}
+
 variable "enable_free_tier" {
   type        = bool
   description = "Enable Cosmos DB Free Tier for student/free subscription (1 account per subscription)."

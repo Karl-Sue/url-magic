@@ -63,6 +63,12 @@ variable "cosmos_container" {
   default     = "UrlMagic"
 }
 
+variable "cosmos_analytics_container" {
+  type        = string
+  description = "Cosmos DB container name for click analytics events."
+  default     = "ClickAnalytics"
+}
+
 variable "safe_browsing_key" {
   type        = string
   description = "Google Safe Browsing API key."
