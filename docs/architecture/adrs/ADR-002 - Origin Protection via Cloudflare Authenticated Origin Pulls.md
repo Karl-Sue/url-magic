@@ -28,6 +28,7 @@ api.catbite.me/*    → APIM custom domain, proxied, mTLS-enforced
 - **Validation:** APIM has "Request client certificate" enabled. A `validate-client-certificate` policy at the **All APIs** level matches the certificate thumbprint, so future APIs are covered automatically.
 - **TLS:** Cloudflare SSL mode is set to Full (strict).
 - **Secrets:** the private keys are never committed and live in a password manager or Key Vault. Changes use a short-lived (7-day) Cloudflare API token scoped to `catbite.me` with Zone · SSL and Certificates · Edit, deleted after use.
+- **Terraform boundary:** Terraform manages only `client_certificate_enabled = true` on APIM. The `api.catbite.me` custom domain, its Origin CA certificate and the All APIs `validate-client-certificate` policy are **managed manually in the Portal** (decided 31-Dec-2026). Bringing the custom domain into Terraform would put the Origin CA `.pfx` and its password into the state, or add a Key Vault just for one certificate.
 - **Rotation is manual:** about 10 minutes every 2 years, with a calendar reminder 30 days before expiry. Automating it would need a long-lived token with SSL edit rights in CI, which is the larger risk.
 
 ### Rotation steps
@@ -52,3 +53,6 @@ api.catbite.me/*    → APIM custom domain, proxied, mTLS-enforced
 - The APIM Custom domains page saves all hostnames as one setting. Saving while an update is still applying can drop a domain, so save once and wait.
 - The Function App's own URL is not covered by this; the function key, held only by APIM, protects it.
 - Local development is unaffected.
+- Manual Portal resources survive `terraform apply`, but Terraform does not rebuild them. Recreating APIM means re-adding the custom domain, the certificate and the All APIs policy by hand, following this ADR.
+- `client_certificate_enabled` must stay `true` in Terraform. A plan showing `true -> false` would make APIM stop requesting the client certificate, so every request would fail validation and return 403. This happened once, in the 30-Dec-2026 plan, and was caught before apply.
+- Never add a partial `hostname_configuration` block to the Terraform APIM resource. Azure treats the custom domains as one setting, so a partial block would replace them all and drop `api.catbite.me`.
