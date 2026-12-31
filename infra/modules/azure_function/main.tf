@@ -68,19 +68,18 @@ resource "azurerm_linux_function_app" "function_app" {
   }
 
   app_settings = {
-    "FUNCTIONS_WORKER_RUNTIME"              = "python"
-    "SAFE_BROWSING"                         = var.safe_browsing_key
-    "REDIS_URL"                             = var.redis_url
-    "REDIS_HOST"                            = var.redis_host
-    "REDIS_PORT"                            = var.redis_port
-    "COSMOS_ENDPOINT"                       = var.cosmos_endpoint
-    "COSMOS_KEY"                            = var.cosmos_key
-    "COSMOS_DATABASE"                       = var.cosmos_database
-    "COSMOS_CONTAINER"                      = var.cosmos_container
-    "COSMOS_ANALYTICS_CONTAINER"            = var.cosmos_analytics_container
-    "APPLICATIONINSIGHTS_CONNECTION_STRING" = azurerm_application_insights.app_insights.connection_string
-    "COOKIE_SECURE"                         = "true"
-    "PUBLIC_DOMAIN"                         = var.public_domain
+    "FUNCTIONS_WORKER_RUNTIME"   = "python"
+    "SAFE_BROWSING"              = var.safe_browsing_key
+    "REDIS_URL"                  = var.redis_url
+    "REDIS_HOST"                 = var.redis_host
+    "REDIS_PORT"                 = var.redis_port
+    "COSMOS_ENDPOINT"            = var.cosmos_endpoint
+    "COSMOS_KEY"                 = var.cosmos_key
+    "COSMOS_DATABASE"            = var.cosmos_database
+    "COSMOS_CONTAINER"           = var.cosmos_container
+    "COSMOS_ANALYTICS_CONTAINER" = var.cosmos_analytics_container
+    "COOKIE_SECURE"              = "true"
+    "PUBLIC_DOMAIN"              = var.public_domain
   }
 
   identity {

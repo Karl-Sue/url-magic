@@ -16,6 +16,9 @@ resource "azurerm_api_management" "apim" {
   publisher_email     = var.publisher_email
   sku_name            = "Consumption_0"
 
+  # Request Cloudflare's AOP client cert; validated by the All APIs policy (ADR-002)
+  client_certificate_enabled = true
+
   tags = var.tags
 }
 
