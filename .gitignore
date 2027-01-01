@@ -263,6 +263,8 @@ node_modules/
 # misc
 .DS_Store
 *.pem
+*.key
+*.pfx
 
 # debug
 npm-debug.log*
@@ -287,3 +289,4 @@ out/
 .swa/
 **/.swa/
 next_function.js
+infra/environments/prod/terraform.tfvars.gpg
