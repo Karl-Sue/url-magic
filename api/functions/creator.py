@@ -99,11 +99,12 @@ def issue_guest_cookies(response: Response, session_id: str) -> str:
     return token
 
 
-def create_guest_session(response: Response) -> str:
-    """Generates a new signed guest session and sets dual cookies on the HTTP response.
+def create_guest_session(response: Response, token: str | None = None) -> str:
+    """Sets dual guest cookies, keeping the session ID from `token` if it is valid.
 
-    Called when the frontend detects that `has_guest_session` cookie is missing.
+    Called when the frontend cannot see the `has_guest_session` cookie. In production
+    that is every page load (cookie lives on the API subdomain), so the ID must be reused.
     """
-    new_session_id = generate_guest_id()
-    issue_guest_cookies(response, new_session_id)
-    return new_session_id
+    session_id = verify_session_id(token or "") or generate_guest_id()
+    issue_guest_cookies(response, session_id)
+    return session_id

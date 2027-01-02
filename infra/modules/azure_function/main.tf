@@ -4,7 +4,17 @@ terraform {
       source  = "hashicorp/azurerm"
       version = ">= 3.0.0"
     }
+    random = {
+      source  = "hashicorp/random"
+      version = "~> 3.6"
+    }
   }
+}
+
+# Signs guest session cookies. Replacing it resets every guest session (ADR-004).
+resource "random_password" "secret_key" {
+  length  = 64
+  special = false
 }
 
 # Storage Account required for Function App internal operations
@@ -100,6 +110,7 @@ resource "azurerm_linux_function_app" "function_app" {
 
   app_settings = {
     "FUNCTIONS_WORKER_RUNTIME"   = "python"
+    "SECRET_KEY"                 = random_password.secret_key.result
     "SAFE_BROWSING"              = var.safe_browsing_key
     "REDIS_URL"                  = var.redis_url
     "REDIS_HOST"                 = var.redis_host

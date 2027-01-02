@@ -49,3 +49,15 @@ def test_get_guest_session_endpoint():
     cookies = response.cookies
     assert settings.guest_cookie_name in cookies
     assert cookies[settings.guest_flag_cookie_name] == "true"
+
+
+def test_guest_session_keeps_valid_id_and_replaces_forged_one():
+    def get_guest_id(token: str) -> str:
+        response = TestClient(app).get(
+            "/api/v1/session/guest",
+            headers={"cookie": f"{settings.guest_cookie_name}={token}"},
+        )
+        return response.json()["guest_id"]
+
+    assert get_guest_id(sign_session_id("anon_existing")) == "anon_existing"
+    assert get_guest_id("anon_existing.forged") != "anon_existing"
