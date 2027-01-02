@@ -45,6 +45,37 @@ resource "azurerm_application_insights" "app_insights" {
   tags = var.tags
 }
 
+# Free: who gets alert emails (ADR-003)
+resource "azurerm_monitor_action_group" "email" {
+  name                = "ag-${var.function_app_name}-email"
+  resource_group_name = var.resource_group_name
+  short_name          = "urlmagic"
+
+  email_receiver {
+    name                    = "owner"
+    email_address           = var.alert_email
+    use_common_alert_schema = true
+  }
+
+  tags = var.tags
+}
+
+# Free: ML-based alert on abnormal failure rate in `requests`, incl. queue runs (ADR-003)
+resource "azurerm_monitor_smart_detector_alert_rule" "failure_anomalies" {
+  name                = "Failure Anomalies - ${var.app_insights_name}"
+  resource_group_name = var.resource_group_name
+  detector_type       = "FailureAnomaliesDetector"
+  scope_resource_ids  = [azurerm_application_insights.app_insights.id]
+  severity            = "Sev3"
+  frequency           = "PT1M"
+
+  action_group {
+    ids = [azurerm_monitor_action_group.email.id]
+  }
+
+  tags = var.tags
+}
+
 # Linux Function App running Python runtime
 resource "azurerm_linux_function_app" "function_app" {
   name                        = var.function_app_name

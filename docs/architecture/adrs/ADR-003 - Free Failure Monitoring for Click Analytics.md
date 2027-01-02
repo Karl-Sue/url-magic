@@ -19,7 +19,7 @@ Losing an occasional click is acceptable. What matters is noticing when analytic
 
 Use only free App Insights features. No paid alert rules.
 
-1. **Failure Anomalies (smart detection):** the built-in rule App Insights creates (`Failure Anomalies - <app-insights-name>`). It emails when the failure rate in `requests` rises abnormally, which includes queue-triggered runs. Check that it exists under App Insights → Alerts → Alert rules, and that its action group emails the owner.
+1. **Failure Anomalies (smart detection):** an `azurerm_monitor_smart_detector_alert_rule` (`FailureAnomaliesDetector`) plus an email action group, both in the `azure_function` module. It emails when the failure rate in `requests` rises abnormally, which includes queue-triggered runs. The Portal only creates this rule automatically when App Insights is created in the Portal, so Terraform has to create it here. The recipient is `alert_email` in `terraform.tfvars`, which is not committed.
 2. **Weekly manual check:** App Insights → Failures (consumer), and Logs with:
    ```kusto
    traces

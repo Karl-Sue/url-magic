@@ -48,6 +48,12 @@ variable "redis_url" {
   default     = ""
 }
 
+variable "alert_email" {
+  type        = string
+  description = "Email address that receives monitoring alerts (set in terraform.tfvars, not committed)."
+  sensitive   = true
+}
+
 variable "python_version" {
   type        = string
   description = "Python runtime version for Azure Function App."
