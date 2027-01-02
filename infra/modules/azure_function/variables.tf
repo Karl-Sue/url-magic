@@ -101,6 +101,12 @@ variable "tags" {
   default     = {}
 }
 
+variable "alert_email" {
+  type        = string
+  description = "Email address that receives monitoring alerts."
+  sensitive   = true
+}
+
 variable "public_domain" {
   type        = string
   description = "Public custom domain for short URL generation (e.g. catbite.me)."

@@ -45,6 +45,7 @@ module "azure_function" {
   cosmos_analytics_container = module.cosmos_db.analytics_container_name
   safe_browsing_key          = var.safe_browsing_key
   redis_url                  = var.redis_url
+  alert_email                = var.alert_email
 
   tags = local.tags
 }
